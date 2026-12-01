@@ -38,7 +38,7 @@
       padding: 65px 7%; color: #fff; position: relative; isolation: isolate;
       background:
         linear-gradient(90deg, rgba(3, 16, 36, .72) 0%, rgba(3, 16, 36, .35) 48%, rgba(3, 16, 36, .08) 100%),
-        url("imagens/mbi-fundo.png") center center / cover no-repeat;
+        url("https://loremflickr.com/1600/900/online,shopping,products?lock=2026") center center / cover no-repeat;
     }
     .hero::after { content: none; }
     .hero-content { max-width: 650px; position: relative; z-index: 1; }
@@ -178,7 +178,7 @@
         background-position: 54% center;
         background-image:
           linear-gradient(90deg, rgba(3, 16, 36, .78), rgba(3, 16, 36, .42)),
-          url("imagens/mbi-fundo.png");
+          url("https://loremflickr.com/1600/900/online,shopping,products?lock=2026");
       }
       .hero p { font-size: 16px; }
       .container { padding: 36px 5%; }
@@ -294,13 +294,49 @@
     function totalUnidades(){ return pedido.reduce((s,p)=>s+p.qtd,0); }
     function itemDe(nome){ return pedido.find(p=>p.nome===nome); }
     function normalizarProduto(p){ return {id:p.id,nome:p.name,cat:p.category,imgs:Array.isArray(p.images)?p.images:[],nota:p.description||''}; }
+    // Catálogo demonstrativo: imagens ilustrativas de produtos que podem ser importados.
+    // Quando houver produtos reais no Supabase, eles serão acrescentados a esta demonstração.
+    const foto=(termo,numero)=>`https://loremflickr.com/640/640/${termo}?lock=${numero}`;
+    const catalogoDemo=[
+      {nome:'Máquina de pipocas profissional',cat:'Máquinas de pipocas e equipamentos',nota:'Equipamento para produção de pipocas em casa, eventos ou negócio.',imgs:[foto('popcorn,machine',101),foto('popcorn,commercial,machine',102),foto('popcorn, popcornmaker',103)]},
+      {nome:'Máquina de lavar roupa automática',cat:'Máquinas de lavar e lavandaria',nota:'Modelos de diferentes capacidades e funcionalidades, por encomenda.',imgs:[foto('washing,machine',111),foto('laundry,washing,machine',112),foto('frontload,washing,machine',113)]},
+      {nome:'Máquina de fazer sorvete',cat:'Máquinas de sorvete',nota:'Máquinas para gelados e sorvetes para uso doméstico ou comercial.',imgs:[foto('icecream,machine',121),foto('ice,cream,maker',122),foto('soft,serve,icecream,machine',123)]},
+      {nome:'Máquina de café expresso',cat:'Máquinas de café',nota:'Equipamentos para preparar café e bebidas quentes.',imgs:[foto('espresso,coffee,machine',131),foto('coffee,maker,machine',132),foto('commercial,coffee,machine',133)]},
+      {nome:'Máquina de sumos',cat:'Máquinas de sumos',nota:'Opções para preparar sumos naturais em casa ou no comércio.',imgs:[foto('juicer,machine',141),foto('commercial,juicer',142),foto('fruit,juice,extractor',143)]},
+      {nome:'Congelador horizontal',cat:'Electrodomésticos',nota:'Vários tamanhos para conservação de alimentos e bebidas.',imgs:[foto('chest,freezer',151),foto('deep,freezer',152),foto('freezer,appliance',153)]},
+      {nome:'Frigorífico moderno',cat:'Electrodomésticos',nota:'Modelos e capacidades diferentes, mediante consulta.',imgs:[foto('modern,refrigerator',161),foto('refrigerator,kitchen',162),foto('fridge,appliance',163)]},
+      {nome:'Telemóvel Android',cat:'Telemóveis e tecnologia',nota:'Consulte modelos, memória, cores e características disponíveis.',imgs:[foto('android,smartphone',171),foto('smartphone,mobile,phone',172),foto('mobile,phone,device',173)]},
+      {nome:'Relógio masculino',cat:'Relógios',nota:'Vários estilos clássicos, desportivos e modernos.',imgs:[foto('mens,wristwatch',181),foto('luxury,watch',182),foto('sports,wristwatch',183)]},
+      {nome:'Relógio feminino',cat:'Relógios',nota:'Modelos elegantes para diferentes ocasiões.',imgs:[foto('womens,wristwatch',191),foto('elegant,watch',192),foto('fashion,watch',193)]},
+      {nome:'Conjunto de colar e pulseira',cat:'Colares, pulseiras e acessórios',nota:'Acessórios e conjuntos disponíveis para encomenda.',imgs:[foto('necklace,bracelet,jewelry',201),foto('fashion,jewelry,set',202),foto('gold,necklace,bracelet',203)]},
+      {nome:'Perfumes e conjuntos de beleza',cat:'Perfumes e beleza',nota:'Referências ilustrativas; marcas e versões dependem do fornecedor.',imgs:[foto('perfume,bottles',211),foto('perfume,beauty,products',212),foto('cosmetics,beauty',213)]},
+      {nome:'Sapatilhas desportivas',cat:'Sapatos e sapatilhas',nota:'Vários tamanhos, cores e modelos por encomenda.',imgs:[foto('sneakers,shoes',221),foto('running,sneakers',222),foto('fashion,sneakers',223)]},
+      {nome:'Chuteiras de futebol',cat:'Chuteiras',nota:'Modelos para relva natural, sintética e salão.',imgs:[foto('football,cleats',231),foto('soccer,boots',232),foto('football,boots',233)]},
+      {nome:'Conjunto de roupa feminina',cat:'Roupas femininas',nota:'Modelos, tamanhos e cores mediante consulta.',imgs:[foto('womens,fashion,clothing',241),foto('women,outfit,fashion',242),foto('womens,clothes',243)]},
+      {nome:'Roupa desportiva',cat:'Roupas desportivas',nota:'Conjuntos e peças para treino e actividades desportivas.',imgs:[foto('sportswear,clothing',251),foto('fitness,clothes',252),foto('tracksuit,sportswear',253)]},
+      {nome:'Jogo de lençóis',cat:'Lençóis e artigos para casa',nota:'Diferentes tamanhos, tecidos e padrões.',imgs:[foto('bed,sheets,bedding',261),foto('bedlinen,bedroom',262),foto('bedding,linen',263)]},
+      {nome:'Lâmpadas e fitas LED',cat:'Iluminação LED',nota:'Soluções de iluminação para casa, lojas e decoração.',imgs:[foto('led,lighting',271),foto('led,strip,lights',272),foto('led,bulbs',273)]},
+      {nome:'Mota eléctrica',cat:'Motas eléctricas',nota:'Modelos e autonomias sujeitos à confirmação do fornecedor.',imgs:[foto('electric,motorcycle',281),foto('electric,scooter,motorcycle',282),foto('electric,moped',283)]},
+      {nome:'Acessórios para automóveis',cat:'Automóveis',nota:'Acessórios e artigos automóveis mediante pedido.',imgs:[foto('car,accessories',291),foto('automotive,accessories',292),foto('car,interior,accessories',293)]},
+      {nome:'Máquina de costura',cat:'Máquinas de costura',nota:'Equipamentos domésticos e profissionais por encomenda.',imgs:[foto('sewing,machine',301),foto('industrial,sewing,machine',302),foto('sewing,equipment',303)]},
+      {nome:'Liquidificador e processador',cat:'Pequenos electrodomésticos',nota:'Equipamentos de cozinha para diferentes necessidades.',imgs:[foto('blender,kitchen,appliance',311),foto('food,processor',312),foto('kitchen,mixer',313)]},
+      {nome:'Máquina de lavar loiça',cat:'Máquinas de lavar e lavandaria',nota:'Modelos domésticos e capacidades diferentes, por consulta.',imgs:[foto('dishwasher,appliance',321),foto('dishwashing,machine',322),foto('modern,dishwasher',323)]},
+      {nome:'Máquina de waffles e crepes',cat:'Máquinas de pipocas e equipamentos',nota:'Equipamentos para pequenos negócios e uso doméstico.',imgs:[foto('waffle,maker',331),foto('crepe,maker',332),foto('commercial,waffle,machine',333)]}
+    ];
     async function carregarCatalogo(){
-      const {data,error}=await supabase.from('mbi_products').select('id,name,category,description,images').eq('active',true).order('created_at',{ascending:false});
-      if(error){ console.error(error); document.getElementById('products').innerHTML='<p class="empty">Não foi possível carregar o catálogo. Tente novamente mais tarde.</p>'; return; }
-      catalogo=(data||[]).map(normalizarProduto); mostrarCategorias(); mostrarProdutos('Todos');
+      catalogo=catalogoDemo.map((p,i)=>({...p,id:'demo-'+i}));
+      try {
+        const {data,error}=await supabase.from('mbi_products').select('id,name,category,description,images').eq('active',true).order('created_at',{ascending:false});
+        if(error) console.warn('A mostrar catálogo demonstrativo; consulta Supabase:',error.message);
+        (data||[]).map(normalizarProduto).forEach(real=>{
+          const existente=catalogo.findIndex(p=>p.nome.toLowerCase()===real.nome.toLowerCase());
+          if(existente>=0) catalogo[existente]=real; else catalogo.unshift(real);
+        });
+      } catch(e) { console.warn('A mostrar catálogo demonstrativo:',e); }
+      mostrarCategorias(); mostrarProdutos('Todos');
     }
     function mostrarCategorias(){
-      const categoriasBase=['Automóveis','Motas eléctricas','Telemóveis e tecnologia','Relógios','Colares, pulseiras e acessórios','Perfumes e beleza','Roupas masculinas','Roupas femininas','Roupas infantis','Roupas desportivas','Chuteiras','Sapatos e sapatilhas','Lençóis e artigos para casa','Máquinas de pipocas e equipamentos','Electrodomésticos','Iluminação LED'];
+      const categoriasBase=['Automóveis','Motas eléctricas','Telemóveis e tecnologia','Relógios','Colares, pulseiras e acessórios','Perfumes e beleza','Roupas masculinas','Roupas femininas','Roupas infantis','Roupas desportivas','Chuteiras','Sapatos e sapatilhas','Lençóis e artigos para casa','Máquinas de pipocas e equipamentos','Máquinas de lavar e lavandaria','Máquinas de sorvete','Máquinas de café','Máquinas de sumos','Máquinas de costura','Pequenos electrodomésticos','Electrodomésticos','Iluminação LED'];
       const cats=['Todos',...categoriasBase.filter(c=>catalogo.some(p=>p.cat===c)),...new Set(catalogo.map(p=>p.cat).filter(c=>!categoriasBase.includes(c)))];
       document.getElementById('categories').innerHTML='';
       cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c===filtroAtual?'active':'';b.onclick=()=>{filtroAtual=c;limiteProdutos=TAMANHO_PAGINA;mostrarCategorias();mostrarProdutos(c)};document.getElementById('categories').appendChild(b)});
@@ -312,7 +348,7 @@
       if(!lista.length){area.innerHTML='<p class="empty">Ainda não existem produtos nesta categoria.</p>';document.getElementById('verMais').hidden=true;return;}
       lista.slice(0,limiteProdutos).forEach(p=>{
         const card=document.createElement('article');card.className='card';
-        const img=document.createElement('img');img.src=p.imgs[0]||'https://placehold.co/600x600?text=MBI';img.alt=p.nome;img.loading='lazy';card.appendChild(img);
+        const img=document.createElement('img');img.src=p.imgs[0]||'https://placehold.co/600x600?text=MBI';img.alt=p.nome;img.loading='lazy';img.onerror=()=>{img.onerror=null;img.src='https://placehold.co/640x640/f1f3f5/172033?text=Foto+ilustrativa+MBI'};card.appendChild(img);
         const selo=document.createElement('div');selo.textContent='DISPONÍVEL POR ENCOMENDA';selo.style='background:#fff4df;color:#8a4b08;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:.4px';card.appendChild(selo);
         if(p.imgs.length>1){const thumbs=document.createElement('div');thumbs.style='display:flex;gap:5px;padding:6px;overflow-x:auto';p.imgs.forEach(url=>{const t=document.createElement('img');t.src=url;t.alt='Ver outra fotografia de '+p.nome;t.style='width:52px;height:52px;flex:0 0 52px;object-fit:cover;border-radius:5px;cursor:pointer;border:1px solid #e5e7eb';t.onclick=()=>img.src=url;thumbs.appendChild(t)});card.appendChild(thumbs)}
         const content=document.createElement('div');content.className='card-content';const h=document.createElement('h3');h.textContent=p.nome;const d=document.createElement('p');d.textContent=p.nota||p.cat;
