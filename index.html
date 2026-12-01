@@ -296,7 +296,7 @@
     function normalizarProduto(p){ return {id:p.id,nome:p.name,cat:p.category,imgs:Array.isArray(p.images)?p.images:[],nota:p.description||''}; }
     // Catálogo demonstrativo: imagens ilustrativas de produtos que podem ser importados.
     // Quando houver produtos reais no Supabase, eles serão acrescentados a esta demonstração.
-    const foto=(termo,numero)=>`https://loremflickr.com/640/640/${termo}?lock=${numero}`;
+   const foto=(termo,numero)=>`https://tse1.mm.bing.net/th?q=${encodeURIComponent(termo)}&w=640&h=640&c=7&rs=1`;
     const catalogoDemo=[
       {nome:'Máquina de pipocas profissional',cat:'Máquinas de pipocas e equipamentos',nota:'Equipamento para produção de pipocas em casa, eventos ou negócio.',imgs:[foto('popcorn,machine',101),foto('popcorn,commercial,machine',102),foto('popcorn, popcornmaker',103)]},
       {nome:'Máquina de lavar roupa automática',cat:'Máquinas de lavar e lavandaria',nota:'Modelos de diferentes capacidades e funcionalidades, por encomenda.',imgs:[foto('washing,machine',111),foto('laundry,washing,machine',112),foto('frontload,washing,machine',113)]},
