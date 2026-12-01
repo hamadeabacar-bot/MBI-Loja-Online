@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Muligeque Business & Importações — catálogo de produtos, encomendas e entregas em Nacala-Porto.">
+  <title>Muligeque Business &amp; Importações</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f4f6fa; color: #172033; }
+
+    header {
+      background: #071b35; color: #fff; padding: 18px 6%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .logo { font-size: 22px; font-weight: 800; letter-spacing: .3px; }
+    .logo span { color: #f5b544; }
+    header nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    header nav a { color: #fff; text-decoration: none; font-weight: 600; }
+    header nav a:hover { color: #f5b544; }
+    .nav-pedido {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #f5b544; color: #071b35; text-decoration: none;
+      font-weight: 800; padding: 10px 16px; border-radius: 30px; font-size: 14px;
+      transition: .2s ease;
+    }
+    .nav-pedido:hover { background: #ffd078; }
+    #badge {
+      background: #071b35; color: #fff; border-radius: 20px;
+      min-width: 22px; height: 22px; display: inline-flex;
+      align-items: center; justify-content: center; font-size: 12px; padding: 0 6px;
+    }
+
+    .hero {
+      min-height: 620px; display: flex; align-items: center;
+      padding: 65px 7%; color: #fff; position: relative; isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(3, 16, 36, .72) 0%, rgba(3, 16, 36, .35) 48%, rgba(3, 16, 36, .08) 100%),
+        url("imagens/mbi-fundo.png") center center / cover no-repeat;
+    }
+    .hero::after { content: none; }
+    .hero-content { max-width: 650px; position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block; background: #f36b21; color: #fff;
+      padding: 9px 15px; border-radius: 30px; font-size: 12px;
+      font-weight: 800; letter-spacing: .8px;
+    }
+    .hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.08; margin: 22px 0 16px; }
+    .hero p { font-size: 18px; line-height: 1.65; margin-bottom: 12px; max-width: 570px; }
+    .hero-btn, .btn {
+      display: inline-block; background: #f5b544; color: #071b35;
+      padding: 14px 23px; border: 0; border-radius: 7px;
+      text-decoration: none; font-weight: 800; cursor: pointer;
+      transition: .2s ease; font-family: inherit; font-size: 15px;
+    }
+    .hero-btn { margin-top: 16px; }
+    .hero-btn:hover, .btn:hover { background: #ffd078; transform: translateY(-2px); }
+
+    .container { padding: 48px 6%; }
+    .container h2 { text-align: center; margin-bottom: 25px; color: #071b35; font-size: 28px; }
+    .search {
+      display: block; width: 100%; max-width: 560px; margin: 0 auto 24px;
+      padding: 14px 16px; border: 1px solid #ccd3dd; border-radius: 8px; font-size: 16px;
+    }
+    .categories { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .categories button {
+      padding: 10px 15px; border: 1px solid #0b3156; background: #fff;
+      color: #071b35; border-radius: 22px; cursor: pointer; font-family: inherit; font-size: 13px;
+    }
+    .categories button.active, .categories button:hover { background: #071b35; color: #fff; }
+    .catalog-hint { color: #555; margin: -8px auto 6px; max-width: 620px; text-align: center; line-height: 1.6; }
+    .catalog-count { color: #087b45; font-weight: 700; margin: 6px 0 18px; text-align: center; font-size: 13px; }
+    .catalog-actions { display:flex; justify-content:center; margin:24px auto 0; }
+    .catalog-actions button { padding:13px 24px; border:0; border-radius:7px; background:#071b35; color:#fff; font-weight:800; cursor:pointer; }
+    .catalog-actions button:hover { background:#174c79; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .card {
+      background: #fff; border-radius: 8px; overflow: hidden;
+      border: 1px solid #edf0f4; box-shadow: 0 2px 8px #0000000c;
+      transition: transform .18s ease, box-shadow .18s ease;
+      min-width: 0; display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 7px 18px #00000018; }
+    .card img {
+      display: block; width: 100%; aspect-ratio: 1 / 1; height: auto;
+      object-fit: cover; background: #f1f3f5;
+    }
+    .card-content { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+    .card h3 { margin-bottom: 7px; color: #071b35; font-size: 15px; line-height: 1.35; min-height: 40px; }
+    .card p { color: #667085; font-size: 12px; line-height: 1.4; margin-bottom: 10px; min-height: 34px; }
+    .card-add {
+      width: 100%; padding: 12px 8px; background: #071b35; color: #fff;
+      border: 0; border-radius: 6px; cursor: pointer; margin-top: auto;
+      font-weight: 700; font-family: inherit; font-size: 13px; transition: .18s ease;
+    }
+    .card-add:hover { background: #174c79; }
+    .card-add.added { background: #087b45; }
+    .card-add.added:hover { background: #b42318; }
+
+    .pedido {
+      background: #fff; border-radius: 12px; padding: 26px; max-width: 780px;
+      margin: 0 auto; box-shadow: 0 4px 16px #00000012;
+    }
+    .pedido h2 { text-align: center; color: #071b35; margin-bottom: 8px; font-size: 26px; }
+    .pedido-sub { text-align: center; color: #667085; margin-bottom: 20px; font-size: 14px; line-height: 1.6; }
+    #listaPedido { list-style: none; }
+    #listaPedido li {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 0; border-bottom: 1px solid #edf0f4;
+    }
+    .item-info { min-width: 0; }
+    #listaPedido .item-nome { font-weight: 700; color: #071b35; font-size: 15px; line-height: 1.4; }
+    #listaPedido .item-cat { display: block; color: #8a94a6; font-size: 12px; font-weight: 400; margin-top: 3px; }
+    .linha-baixo { display: flex; align-items: center; gap: 10px; margin-top: 9px; flex-wrap: wrap; }
+    .qtd { display: inline-flex; align-items: center; border: 1px solid #ccd3dd; border-radius: 6px; overflow: hidden; }
+    .qtd button {
+      background: #f4f6fa; border: 0; color: #071b35; font-size: 16px; font-weight: 800;
+      width: 32px; height: 30px; cursor: pointer; font-family: inherit; line-height: 1;
+    }
+    .qtd button:hover { background: #e3e8f0; }
+    .qtd span { min-width: 34px; text-align: center; font-weight: 700; font-size: 14px; }
+    #listaPedido .remover {
+      flex: 0 0 auto; background: #fdeaea; color: #b42318; border: 1px solid #f6d3d0;
+      padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 700;
+      font-size: 12px; font-family: inherit;
+    }
+    #listaPedido .remover:hover { background: #b42318; color: #fff; border-color: #b42318; }
+    .pedido-vazio { text-align: center; color: #8a94a6; padding: 24px 6px; font-size: 14px; line-height: 1.6; }
+    .pedido-count { font-weight: 800; color: #087b45; margin: 16px 0 0; text-align: center; }
+    .passos {
+      display: grid; gap: 8px; background: #f4f6fa; border-radius: 10px;
+      padding: 16px; margin: 18px 0; font-size: 13px; color: #3f4a5c; line-height: 1.55;
+    }
+    .passos b { color: #071b35; }
+    .pedido-acoes { display: grid; gap: 10px; }
+    .pedido-acoes .btn { width: 100%; text-align: center; }
+    .btn-finalizar { background: #25d366; color: #06321a; }
+    .btn-finalizar:hover { background: #4ade80; }
+    .btn-copiar { background: #0b3156; color: #fff; }
+    .btn-copiar:hover { background: #174c79; }
+    .pedido-nota { margin-top: 14px; font-size: 12px; color: #8a94a6; text-align: center; line-height: 1.6; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+      background: #071b35; color: #fff; padding: 14px 20px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; max-width: 90%; text-align: center;
+      opacity: 0; pointer-events: none; transition: .25s ease; z-index: 99;
+      box-shadow: 0 8px 24px #0003; line-height: 1.5;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .info { background: #071b35; color: #fff; text-align: center; padding: 45px 7%; }
+    .info h2 { margin-bottom: 16px; }
+    .info p { margin: 11px 0; line-height: 1.6; }
+    .info .btn { margin-top: 12px; }
+    footer { background: #041225; color: #fff; text-align: center; padding: 20px; }
+    footer p { margin: 4px 0; }
+    .empty { text-align: center; color: #777; padding: 25px; grid-column: 1 / -1; }
+
+    @media (max-width: 650px) {
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card-content { padding: 9px; }
+      .card h3 { font-size: 13px; min-height: 36px; }
+      .card p { font-size: 11px; min-height: 44px; }
+      .card-add { font-size: 11px; padding: 10px 5px; }
+      header { justify-content: center; text-align: center; }
+      header nav { justify-content: center; gap: 12px; }
+      .nav-pedido { width: 100%; justify-content: center; }
+      .hero {
+        min-height: 520px; padding: 42px 7%;
+        background-position: 54% center;
+        background-image:
+          linear-gradient(90deg, rgba(3, 16, 36, .78), rgba(3, 16, 36, .42)),
+          url("imagens/mbi-fundo.png");
+      }
+      .hero p { font-size: 16px; }
+      .container { padding: 36px 5%; }
+      .pedido { padding: 18px; }
+      .pedido h2 { font-size: 22px; }
+      #listaPedido .item-nome { font-size: 14px; }
+      #listaPedido li { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">MULIGEQUE <span>BUSINESS</span></div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#catalogo">Produtos</a>
+      <a href="#pedido">Meu pedido</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#pedido" class="nav-pedido">🛒 Meus produtos <span id="badge">0</span></a>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="hero-tag">BEM-VINDO À NOSSA LOJA</span>
+      <h1>Muligeque Business &amp; Importações</h1>
+      <p>Ligamos Moçambique ao mundo! Do fornecedor até às suas mãos.</p>
+      <p>Moda, relógios, tecnologia, electrodomésticos e decoração — com fotografias reais dos nossos produtos.</p>
+      <a href="#catalogo" class="hero-btn">EXPLORAR PRODUTOS</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="container" id="catalogo">
+      <h2>Descubra os nossos produtos</h2>
+      <p class="catalog-hint">Escolha os produtos, indique a quantidade e envie o pedido directamente ao WhatsApp da loja. Os preços são combinados com o administrador.</p>
+      <input class="search" id="search" type="search" placeholder="Pesquisar um produto..." aria-label="Pesquisar produtos">
+      <div class="categories" id="categories"></div>
+      <div class="products" id="products"></div>
+      <div class="catalog-actions"><button type="button" id="verMais" hidden>Ver mais produtos</button></div>
+</section>
+
+    <section class="container" id="pedido">
+      <div class="pedido">
+        <h2>🛒 Meu pedido</h2>
+        <p class="pedido-sub">Indique a quantidade de cada produto e depois fale com o administrador pelo WhatsApp.</p>
+
+        <ul id="listaPedido"></ul>
+        <p id="pedidoVazio" class="pedido-vazio">Ainda não adicionou nenhum produto.<br>Escolha acima os produtos que quer consultar.</p>
+        <p id="cartCount" class="pedido-count">Produtos no pedido: 0</p>
+
+        <div class="passos">
+          <div><b>1.</b> Toque em «Adicionar ao pedido» nos produtos que quer.</div>
+          <div><b>2.</b> Ajuste a quantidade com os botões − e +.</div>
+          <div><b>3.</b> Toque em «Falar com o administrador». A encomenda é registada e o WhatsApp abre.</div>
+          <div><b>4.</b> O WhatsApp abrirá com a sua lista de produtos e a referência da encomenda.</div>
+        </div>
+
+        <div class="pedido-acoes">
+          <button class="btn btn-finalizar" type="button">Falar com o administrador no WhatsApp</button>
+          <button class="btn btn-copiar" type="button">Copiar a mensagem do pedido</button>
+        </div>
+
+        <p class="pedido-nota">A encomenda fica registada na loja e é enviada ao WhatsApp para combinar disponibilidade, preço e entrega.</p>
+      </div>
+    </section>
+
+
+<section class="info" id="sobre">
+      <h2>Sobre a Muligeque Business</h2>
+      <p>Somos uma empresa dedicada à importação e comercialização de diversos produtos.</p>
+      <p>Trabalhamos com fornecedores de diferentes partes do mundo.</p>
+      <p>Organizamos todo o processo de encomenda e entrega aos nossos clientes.</p>
+    </section>
+
+    <section class="info" id="contacto">
+      <h2>Entre em contacto</h2>
+      <p>📍 Mercado da Baixa, Rua do Hotel Maiaia, frente ao Grupo ACI, Nacala-Porto.</p>
+      <p>📱 WhatsApp: +258 866 172 907</p>
+      <a class="btn" href="https://wa.me/866172907" target="_blank" rel="noopener">Falar com o administrador</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Muligeque Business &amp; Importações</p>
+    <p>Ligamos Moçambique ao mundo!</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+    const SUPABASE_URL = 'https://qreypgfxvwdyxfqjzrkb.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_jRA_CwPw0-YP-3B0OyF6IQ_BMWwvdBj';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    const ADMIN_WHATSAPP = '258866172907';
+    const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/COLE_AQUI_O_CODIGO_DO_GRUPO';
+    const CHAVE = 'muligeque_pedido_v2';
+    const TAMANHO_PAGINA = 12;
+    let catalogo = [];
+    let pedido = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+    let limiteProdutos = TAMANHO_PAGINA;
+    let filtroAtual = 'Todos';
+
+    function aviso(msg) {
+      const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+      clearTimeout(window.__mbiToast); window.__mbiToast=setTimeout(()=>el.classList.remove('show'),3200);
+    }
+    function guardarPedido(){ localStorage.setItem(CHAVE, JSON.stringify(pedido)); atualizarPedido(); }
+    function totalUnidades(){ return pedido.reduce((s,p)=>s+p.qtd,0); }
+    function itemDe(nome){ return pedido.find(p=>p.nome===nome); }
+    function normalizarProduto(p){ return {id:p.id,nome:p.name,cat:p.category,imgs:Array.isArray(p.images)?p.images:[],nota:p.description||''}; }
+    async function carregarCatalogo(){
+      const {data,error}=await supabase.from('mbi_products').select('id,name,category,description,images').eq('active',true).order('created_at',{ascending:false});
+      if(error){ console.error(error); document.getElementById('products').innerHTML='<p class="empty">Não foi possível carregar o catálogo. Tente novamente mais tarde.</p>'; return; }
+      catalogo=(data||[]).map(normalizarProduto); mostrarCategorias(); mostrarProdutos('Todos');
+    }
+    function mostrarCategorias(){
+      const cats=['Todos',...new Set(catalogo.map(p=>p.cat))];
+      document.getElementById('categories').innerHTML='';
+      cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c===filtroAtual?'active':'';b.onclick=()=>{filtroAtual=c;limiteProdutos=TAMANHO_PAGINA;mostrarCategorias();mostrarProdutos(c)};document.getElementById('categories').appendChild(b)});
+    }
+    function mostrarProdutos(filtro='Todos'){
+      filtroAtual=filtro; const termo=document.getElementById('search').value.toLowerCase().trim();
+      const lista=catalogo.filter(p=>(filtro==='Todos'||p.cat===filtro)&&(`${p.nome} ${p.cat} ${p.nota}`).toLowerCase().includes(termo));
+      const area=document.getElementById('products'); area.innerHTML='';
+      if(!lista.length){area.innerHTML='<p class="empty">Ainda não existem produtos nesta categoria.</p>';document.getElementById('verMais').hidden=true;return;}
+      lista.slice(0,limiteProdutos).forEach(p=>{
+        const card=document.createElement('article');card.className='card';
+        const img=document.createElement('img');img.src=p.imgs[0]||'https://placehold.co/600x600?text=MBI';img.alt=p.nome;img.loading='lazy';card.appendChild(img);
+        if(p.imgs.length>1){const thumbs=document.createElement('div');thumbs.style='display:flex;gap:5px;padding:6px;overflow-x:auto';p.imgs.forEach(url=>{const t=document.createElement('img');t.src=url;t.alt='';t.style='width:48px;height:48px;object-fit:cover;border-radius:5px;cursor:pointer';t.onclick=()=>img.src=url;thumbs.appendChild(t)});card.appendChild(thumbs)}
+        const content=document.createElement('div');content.className='card-content';const h=document.createElement('h3');h.textContent=p.nome;const d=document.createElement('p');d.textContent=p.nota||p.cat;
+        const b=document.createElement('button');b.className='card-add';b.type='button';b.textContent=itemDe(p.nome)?'✓ No pedido':'Adicionar ao pedido';b.onclick=()=>adicionarPedido(p);content.append(h,d,b);card.appendChild(content);area.appendChild(card);
+      });
+      document.getElementById('verMais').hidden=lista.length<=limiteProdutos;
+    }
+    function adicionarPedido(p){const atual=itemDe(p.nome);if(atual)atual.qtd++;else pedido.push({nome:p.nome,cat:p.cat,qtd:1});guardarPedido();mostrarProdutos(filtroAtual);aviso('Produto adicionado ao pedido.');}
+    function mudarQtd(nome,n){const p=itemDe(nome);if(!p)return;p.qtd+=n;if(p.qtd<=0)pedido=pedido.filter(x=>x.nome!==nome);guardarPedido();mostrarProdutos(filtroAtual)}
+    function remover(nome){pedido=pedido.filter(p=>p.nome!==nome);guardarPedido();mostrarProdutos(filtroAtual)}
+    function atualizarPedido(){
+      const lista=document.getElementById('listaPedido');lista.innerHTML='';
+      pedido.forEach((p,i)=>{const li=document.createElement('li');const info=document.createElement('div');info.className='item-info';const nome=document.createElement('div');nome.className='item-nome';nome.textContent=(i+1)+'. '+p.nome;const cat=document.createElement('span');cat.className='item-cat';cat.textContent=p.cat;const linha=document.createElement('div');linha.className='linha-baixo';const qtd=document.createElement('div');qtd.className='qtd';const menos=document.createElement('button');menos.textContent='−';menos.onclick=()=>mudarQtd(p.nome,-1);const val=document.createElement('span');val.textContent=p.qtd;const mais=document.createElement('button');mais.textContent='+';mais.onclick=()=>mudarQtd(p.nome,1);qtd.append(menos,val,mais);linha.appendChild(qtd);info.append(nome,cat,linha);const rm=document.createElement('button');rm.className='remover';rm.textContent='Remover';rm.onclick=()=>remover(p.nome);li.append(info,rm);lista.appendChild(li)});
+      document.getElementById('pedidoVazio').style.display=pedido.length?'none':'block';document.getElementById('cartCount').textContent='Produtos no pedido: '+pedido.length+' · '+totalUnidades()+' unidades';document.getElementById('badge').textContent=totalUnidades();
+    }
+    function textoPedido(){return 'Olá! Quero fazer uma encomenda na Muligeque Business:\n\n'+pedido.map((p,i)=>(i+1)+'. '+p.nome+' ('+p.cat+') — '+p.qtd+' unidade(s)').join('\n')+'\n\nTotal de unidades: '+totalUnidades()+'\nPodem informar-me a disponibilidade e as condições de entrega?';}
+    async function guardarEncomenda(){
+      const items=pedido.map(p=>({name:p.nome,category:p.cat,quantity:p.qtd}));
+      const code='MBI-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+      const {error}=await supabase.from('mbi_orders').insert({order_code:code,items});
+      if(error){console.error(error);aviso('Não foi possível registar a encomenda na loja. Tente novamente.');return false;}
+      return code;
+    }
+    async function finalizar(){if(!pedido.length){aviso('Adicione primeiro alguns produtos ao pedido.');return;}const code=await guardarEncomenda();if(!code)return;const msg=textoPedido()+'\n\nReferência: '+code;window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+encodeURIComponent(msg),'_blank','noopener');aviso('Encomenda registada! Referência: '+code);pedido=[];guardarPedido();}
+    async function copiarPedido(){if(!pedido.length){aviso('Adicione primeiro alguns produtos ao pedido.');return;}try{await navigator.clipboard.writeText(textoPedido());aviso('Mensagem copiada.');}catch(e){aviso('Não foi possível copiar a mensagem.');}}
+    document.getElementById('search').addEventListener('input',()=>{limiteProdutos=TAMANHO_PAGINA;mostrarProdutos(filtroAtual)});
+    document.getElementById('verMais').addEventListener('click',()=>{limiteProdutos+=TAMANHO_PAGINA;mostrarProdutos(filtroAtual)});
+    document.querySelector('.btn-finalizar').addEventListener('click',finalizar);
+    document.querySelector('.btn-copiar').addEventListener('click',copiarPedido);
+    document.querySelectorAll('#contacto a.btn').forEach(a=>a.href='https://wa.me/'+ADMIN_WHATSAPP);
+    carregarCatalogo();atualizarPedido();
+  </script>
+</body>
+</html>
