@@ -208,17 +208,18 @@
       <span class="hero-tag">BEM-VINDO À NOSSA LOJA</span>
       <h1>Muligeque Business &amp; Importações</h1>
       <p>Ligamos Moçambique ao mundo! Do fornecedor até às suas mãos.</p>
-      <p>Moda, relógios, tecnologia, electrodomésticos e decoração — com fotografias reais dos nossos produtos.</p>
+      <p>Encontre o que procura, escolha as fotografias e faça a sua encomenda para importação. Não precisa de haver stock imediato.</p>
       <a href="#catalogo" class="hero-btn">EXPLORAR PRODUTOS</a>
     </div>
   </section>
 
   <main>
     <section class="container" id="catalogo">
-      <h2>Descubra os nossos produtos</h2>
-      <p class="catalog-hint">Escolha os produtos, indique a quantidade e envie o pedido directamente ao WhatsApp da loja. Os preços são combinados com o administrador.</p>
+      <h2>Catálogo de produtos para importação</h2>
+      <p class="catalog-hint">Explore o catálogo, veja as fotografias e escolha os artigos que pretende importar. Preços, disponibilidade e prazo são confirmados pelo WhatsApp antes da encomenda.</p>
       <input class="search" id="search" type="search" placeholder="Pesquisar um produto..." aria-label="Pesquisar produtos">
       <div class="categories" id="categories"></div>
+      <p class="catalog-hint" style="margin:0 auto 22px">Os artigos são apresentados como referências para encomenda. As fotografias podem variar conforme o fornecedor.</p>
       <div class="products" id="products"></div>
       <div class="catalog-actions"><button type="button" id="verMais" hidden>Ver mais produtos</button></div>
 </section>
@@ -226,7 +227,7 @@
     <section class="container" id="pedido">
       <div class="pedido">
         <h2>🛒 Meu pedido</h2>
-        <p class="pedido-sub">Indique a quantidade de cada produto e depois fale com o administrador pelo WhatsApp.</p>
+        <p class="pedido-sub">Escolha os artigos que pretende importar. A equipa MBI confirmará o preço, a disponibilidade no fornecedor e o prazo estimado antes de avançar.</p>
 
         <ul id="listaPedido"></ul>
         <p id="pedidoVazio" class="pedido-vazio">Ainda não adicionou nenhum produto.<br>Escolha acima os produtos que quer consultar.</p>
@@ -244,23 +245,23 @@
           <button class="btn btn-copiar" type="button">Copiar a mensagem do pedido</button>
         </div>
 
-        <p class="pedido-nota">A encomenda fica registada na loja e é enviada ao WhatsApp para combinar disponibilidade, preço e entrega.</p>
+        <p class="pedido-nota">Os produtos apresentados são referências de catálogo e podem ser encomendados para importação. A encomenda só fica confirmada depois de combinar preço, disponibilidade, pagamento e prazo de entrega com a MBI.</p>
       </div>
     </section>
 
 
 <section class="info" id="sobre">
       <h2>Sobre a Muligeque Business</h2>
-      <p>Somos uma empresa dedicada à importação e comercialização de diversos produtos.</p>
-      <p>Trabalhamos com fornecedores de diferentes partes do mundo.</p>
-      <p>Organizamos todo o processo de encomenda e entrega aos nossos clientes.</p>
+      <p>A MBI funciona como uma plataforma de catálogo e encomendas para importação.</p>
+      <p>Não é necessário que o produto esteja fisicamente em stock para o cliente manifestar interesse.</p>
+      <p>Antes de confirmar, verificamos com o fornecedor o preço, a disponibilidade e o prazo estimado de entrega.</p>
     </section>
 
     <section class="info" id="contacto">
       <h2>Entre em contacto</h2>
       <p>📍 Mercado da Baixa, Rua do Hotel Maiaia, frente ao Grupo ACI, Nacala-Porto.</p>
       <p>📱 WhatsApp: +258 866 172 907</p>
-      <a class="btn" href="https://wa.me/866172907" target="_blank" rel="noopener">Falar com o administrador</a>
+      <a class="btn" href="https://wa.me/258866172907" target="_blank" rel="noopener">Falar com o administrador</a>
     </section>
   </main>
 
@@ -299,7 +300,8 @@
       catalogo=(data||[]).map(normalizarProduto); mostrarCategorias(); mostrarProdutos('Todos');
     }
     function mostrarCategorias(){
-      const cats=['Todos',...new Set(catalogo.map(p=>p.cat))];
+      const categoriasBase=['Automóveis','Motas eléctricas','Telemóveis e tecnologia','Relógios','Colares, pulseiras e acessórios','Perfumes e beleza','Roupas masculinas','Roupas femininas','Roupas infantis','Roupas desportivas','Chuteiras','Sapatos e sapatilhas','Lençóis e artigos para casa','Máquinas de pipocas e equipamentos','Electrodomésticos','Iluminação LED'];
+      const cats=['Todos',...categoriasBase.filter(c=>catalogo.some(p=>p.cat===c)),...new Set(catalogo.map(p=>p.cat).filter(c=>!categoriasBase.includes(c)))];
       document.getElementById('categories').innerHTML='';
       cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c===filtroAtual?'active':'';b.onclick=()=>{filtroAtual=c;limiteProdutos=TAMANHO_PAGINA;mostrarCategorias();mostrarProdutos(c)};document.getElementById('categories').appendChild(b)});
     }
@@ -311,7 +313,8 @@
       lista.slice(0,limiteProdutos).forEach(p=>{
         const card=document.createElement('article');card.className='card';
         const img=document.createElement('img');img.src=p.imgs[0]||'https://placehold.co/600x600?text=MBI';img.alt=p.nome;img.loading='lazy';card.appendChild(img);
-        if(p.imgs.length>1){const thumbs=document.createElement('div');thumbs.style='display:flex;gap:5px;padding:6px;overflow-x:auto';p.imgs.forEach(url=>{const t=document.createElement('img');t.src=url;t.alt='';t.style='width:48px;height:48px;object-fit:cover;border-radius:5px;cursor:pointer';t.onclick=()=>img.src=url;thumbs.appendChild(t)});card.appendChild(thumbs)}
+        const selo=document.createElement('div');selo.textContent='DISPONÍVEL POR ENCOMENDA';selo.style='background:#fff4df;color:#8a4b08;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:.4px';card.appendChild(selo);
+        if(p.imgs.length>1){const thumbs=document.createElement('div');thumbs.style='display:flex;gap:5px;padding:6px;overflow-x:auto';p.imgs.forEach(url=>{const t=document.createElement('img');t.src=url;t.alt='Ver outra fotografia de '+p.nome;t.style='width:52px;height:52px;flex:0 0 52px;object-fit:cover;border-radius:5px;cursor:pointer;border:1px solid #e5e7eb';t.onclick=()=>img.src=url;thumbs.appendChild(t)});card.appendChild(thumbs)}
         const content=document.createElement('div');content.className='card-content';const h=document.createElement('h3');h.textContent=p.nome;const d=document.createElement('p');d.textContent=p.nota||p.cat;
         const b=document.createElement('button');b.className='card-add';b.type='button';b.textContent=itemDe(p.nome)?'✓ No pedido':'Adicionar ao pedido';b.onclick=()=>adicionarPedido(p);content.append(h,d,b);card.appendChild(content);area.appendChild(card);
       });
@@ -325,7 +328,7 @@
       pedido.forEach((p,i)=>{const li=document.createElement('li');const info=document.createElement('div');info.className='item-info';const nome=document.createElement('div');nome.className='item-nome';nome.textContent=(i+1)+'. '+p.nome;const cat=document.createElement('span');cat.className='item-cat';cat.textContent=p.cat;const linha=document.createElement('div');linha.className='linha-baixo';const qtd=document.createElement('div');qtd.className='qtd';const menos=document.createElement('button');menos.textContent='−';menos.onclick=()=>mudarQtd(p.nome,-1);const val=document.createElement('span');val.textContent=p.qtd;const mais=document.createElement('button');mais.textContent='+';mais.onclick=()=>mudarQtd(p.nome,1);qtd.append(menos,val,mais);linha.appendChild(qtd);info.append(nome,cat,linha);const rm=document.createElement('button');rm.className='remover';rm.textContent='Remover';rm.onclick=()=>remover(p.nome);li.append(info,rm);lista.appendChild(li)});
       document.getElementById('pedidoVazio').style.display=pedido.length?'none':'block';document.getElementById('cartCount').textContent='Produtos no pedido: '+pedido.length+' · '+totalUnidades()+' unidades';document.getElementById('badge').textContent=totalUnidades();
     }
-    function textoPedido(){return 'Olá! Quero fazer uma encomenda na Muligeque Business:\n\n'+pedido.map((p,i)=>(i+1)+'. '+p.nome+' ('+p.cat+') — '+p.qtd+' unidade(s)').join('\n')+'\n\nTotal de unidades: '+totalUnidades()+'\nPodem informar-me a disponibilidade e as condições de entrega?';}
+    function textoPedido(){return 'Olá! Tenho interesse em importar estes produtos através da Muligeque Business & Importações (MBI):\n\n'+pedido.map((p,i)=>(i+1)+'. '+p.nome+' ('+p.cat+') — '+p.qtd+' unidade(s)').join('\n')+'\n\nTotal de unidades: '+totalUnidades()+'\nPor favor, confirmem o preço, disponibilidade no fornecedor, custos de importação e prazo estimado de entrega.';}
     async function guardarEncomenda(){
       const items=pedido.map(p=>({name:p.nome,category:p.cat,quantity:p.qtd}));
       const code='MBI-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
@@ -333,7 +336,7 @@
       if(error){console.error(error);aviso('Não foi possível registar a encomenda na loja. Tente novamente.');return false;}
       return code;
     }
-    async function finalizar(){if(!pedido.length){aviso('Adicione primeiro alguns produtos ao pedido.');return;}const code=await guardarEncomenda();if(!code)return;const msg=textoPedido()+'\n\nReferência: '+code;window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+encodeURIComponent(msg),'_blank','noopener');aviso('Encomenda registada! Referência: '+code);pedido=[];guardarPedido();}
+    async function finalizar(){if(!pedido.length){aviso('Adicione primeiro alguns produtos ao pedido.');return;}const code=await guardarEncomenda();if(!code)return;const msg=textoPedido()+'\n\nReferência: '+code;window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+encodeURIComponent(msg),'_blank','noopener');aviso('Pedido de importação registado! Referência: '+code);pedido=[];guardarPedido();}
     async function copiarPedido(){if(!pedido.length){aviso('Adicione primeiro alguns produtos ao pedido.');return;}try{await navigator.clipboard.writeText(textoPedido());aviso('Mensagem copiada.');}catch(e){aviso('Não foi possível copiar a mensagem.');}}
     document.getElementById('search').addEventListener('input',()=>{limiteProdutos=TAMANHO_PAGINA;mostrarProdutos(filtroAtual)});
     document.getElementById('verMais').addEventListener('click',()=>{limiteProdutos+=TAMANHO_PAGINA;mostrarProdutos(filtroAtual)});
