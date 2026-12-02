@@ -392,9 +392,21 @@ const foto=(termo,numero)=>{
     <div class="empty">
       <h3>Não encontrámos esse produto.</h3>
       <p>Não se preocupe! A MBI pode ajudar a encontrar o que procura.</p>
-      <button onclick="toggleMbiChat()">
-        💬 Pedir ajuda no Chat da MBI
-      </button>
+      <button onclick="toggleMbiChat()" style="
+  display:block;
+  width:100%;
+  padding:16px;
+  margin-top:15px;
+  background:#087b45;
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+">
+  💬 Pedir ajuda no Chat da MBI
+</button>
     </div>`;
   document.getElementById('verMais').hidden=true;
   return;
