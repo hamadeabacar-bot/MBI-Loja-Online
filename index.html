@@ -423,5 +423,123 @@ const foto=(termo,numero)=>{
     document.querySelectorAll('#contacto a.btn').forEach(a=>a.href='https://wa.me/'+ADMIN_WHATSAPP);
     carregarCatalogo();atualizarPedido();
   </script>
+  <!-- CHAT DA MBI -->
+<div id="mbi-chat">
+  <button id="mbi-chat-button" onclick="toggleMbiChat()">
+    💬 Chat da MBI
+  </button>
+
+  <div id="mbi-chat-window" style="display:none;">
+    <div class="mbi-chat-header">
+      <strong>Muligeque Business & Importações</strong>
+      <button onclick="toggleMbiChat()">✕</button>
+    </div>
+
+    <div class="mbi-chat-content">
+      <p>Olá! 👋 Bem-vindo à MBI.</p>
+      <p>Que produto deseja encontrar ou importar?</p>
+    </div>
+
+    <textarea id="mbi-message"
+      placeholder="Escreva aqui o produto que procura..."></textarea>
+
+    <button onclick="sendMbiMessage()">
+      Enviar pedido
+    </button>
+  </div>
+</div>
+
+<style>
+#mbi-chat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+}
+
+#mbi-chat-button {
+  background: #087b45;
+  color: white;
+  border: none;
+  padding: 15px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#mbi-chat-window {
+  width: 320px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px #0003;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.mbi-chat-header {
+  background: #087b45;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.mbi-chat-header button {
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.mbi-chat-content {
+  padding: 15px;
+  color: #333;
+}
+
+#mbi-message {
+  width: 90%;
+  margin: 5px;
+  padding: 10px;
+  height: 75px;
+  resize: vertical;
+}
+
+#mbi-chat-window > button {
+  width: 100%;
+  background: #087b45;
+  color: white;
+  border: none;
+  padding: 13px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+function toggleMbiChat() {
+  const chat = document.getElementById('mbi-chat-window');
+  chat.style.display =
+    chat.style.display === 'none' ? 'block' : 'none';
+}
+
+function sendMbiMessage() {
+  const message = document.getElementById('mbi-message').value.trim();
+
+  if (!message) {
+    alert('Escreva o produto que procura.');
+    return;
+  }
+
+  const telefone = '258866172907';
+
+  const texto = 'Olá, MBI! Gostaria de solicitar informações sobre: ' + message;
+
+  window.open(
+    'https://wa.me/' + telefone + '?text=' + encodeURIComponent(texto),
+    '_blank'
+  );
+}
+</script>
+<!-- FIM CHAT DA MBI -->
 </body>
 </html>
