@@ -296,7 +296,37 @@
     function normalizarProduto(p){ return {id:p.id,nome:p.name,cat:p.category,imgs:Array.isArray(p.images)?p.images:[],nota:p.description||''}; }
     // Catálogo demonstrativo: imagens ilustrativas de produtos que podem ser importados.
     // Quando houver produtos reais no Supabase, eles serão acrescentados a esta demonstração.
-   const foto=(termo,numero)=>`https://tse1.mm.bing.net/th?q=${encodeURIComponent(termo)}&w=640&h=640&c=7&rs=1`;
+   const ficheirosFotos = {
+  10:'maquina-pipocas.jpg',
+  11:'maquina-lavar-roupa.jpg',
+  12:'maquina-sorvete.jpg',
+  13:'maquina-cafe.jpg',
+  14:'maquina-sumos.jpg',
+  15:'congelador-horizontal.jpg',
+  16:'frigorifico.jpg',
+  17:'telemovel-android.jpg',
+  18:'relogio-masculino.jpg',
+  19:'relogio-feminino.jpg',
+  20:'colar-pulseira.jpg',
+  21:'perfumes-beleza.jpg',
+  22:'sapatilhas-desportivas.jpg',
+  23:'chuteiras-futebol.jpg',
+  24:'roupa-feminina.jpg',
+  25:'roupa-desportiva.jpg',
+  26:'jogo-lencois.jpg',
+  27:'lampadas-led.jpg',
+  28:'mota-eletrica.jpg',
+  29:'acessorios-automoveis.jpg',
+  30:'maquina-costura.jpg',
+  31:'liquidificador-processador.jpg',
+  32:'maquina-lavar-loica.jpg',
+  33:'maquina-waffles-crepes.jpg'
+};
+
+const foto=(termo,numero)=>{
+  const grupo=Math.floor(numero/10);
+  return 'imagens/'+(ficheirosFotos[grupo] || 'maquina-pipocas.jpg');
+};
     const catalogoDemo=[
       {nome:'Máquina de pipocas profissional',cat:'Máquinas de pipocas e equipamentos',nota:'Equipamento para produção de pipocas em casa, eventos ou negócio.',imgs:[foto('popcorn,machine',101),foto('popcorn,commercial,machine',102),foto('popcorn, popcornmaker',103)]},
       {nome:'Máquina de lavar roupa automática',cat:'Máquinas de lavar e lavandaria',nota:'Modelos de diferentes capacidades e funcionalidades, por encomenda.',imgs:[foto('washing,machine',111),foto('laundry,washing,machine',112),foto('frontload,washing,machine',113)]},
