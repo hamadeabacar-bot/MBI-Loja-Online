@@ -489,7 +489,11 @@ const foto=(termo,numero)=>{
       {nome:'Máquina de waffles e crepes',cat:'Máquinas de pipocas e equipamentos',nota:'Equipamentos para pequenos negócios e uso doméstico.',imgs:[foto('waffle,maker',331),foto('crepe,maker',332),foto('commercial,waffle,machine',333)]}
     ];
     async function carregarCatalogo(){
-      catalogo=catalogoDemo.map((p,i)=>({...p,id:'demo-'+i}));
+      catalogo = catalogoDemo.map((p, i) => ({
+  ...p,
+  id: 'demo-' + i,
+  cat: categoriaPrincipal(p.cat)
+}));
       try {
         const {data,error}=await supabase.from('mbi_products').select('id,name,category,description,images').eq('active',true).order('created_at',{ascending:false});
         if(error) console.warn('A mostrar catálogo demonstrativo; consulta Supabase:',error.message);
