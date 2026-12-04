@@ -517,7 +517,7 @@ const foto=(termo,numero)=>{
     document.getElementById('verMais').addEventListener('click',()=>{limiteProdutos+=TAMANHO_PAGINA;mostrarProdutos(filtroAtual)});
     document.querySelector('.btn-finalizar').addEventListener('click',finalizar);
     document.querySelector('.btn-copiar').addEventListener('click',copiarPedido);
-    document.querySelectorAll('#contacto a.btn').forEach(a=>a.href='https://wa.me/'+ADMIN_WHATSAPP);
+    // Mantém os dois números de WhatsApp definidos nos contactos.
     carregarCatalogo();atualizarPedido();
   </script>
   
