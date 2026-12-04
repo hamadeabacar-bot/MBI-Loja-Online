@@ -211,13 +211,17 @@
       header { justify-content: center; text-align: center; }
       header nav { justify-content: center; gap: 12px; }
       .nav-pedido { width: 100%; justify-content: center; }
-      .hero {
-        min-height: 520px; padding: 42px 7%;
-        background-position: 54% center;
-        background-image:
-       linear-gradient(90deg, rgba(3, 16, 36, .25), rgba(3, 16, 36, .05)),
-url("imagens/capa-mbi.png") center center / cover no-repeat;
-      }
+   .hero {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1.8 / 1;
+  padding: 0;
+  background-color: #172033;
+  background-image: url("https://hamadeabacar-bot.github.io/MBI-Loja-Online/imagens/capa-mbi.png.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
       .hero p { font-size: 16px; }
       .container { padding: 36px 5%; }
       .pedido { padding: 18px; }
