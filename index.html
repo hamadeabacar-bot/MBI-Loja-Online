@@ -256,20 +256,28 @@
 </header>
 
   
-<section class="hero" id="inicio">
+<section class="pedido-personalizado" id="pedido-personalizado">
+  <h2>Não encontrou o produto?</h2>
+  <p>A MBI encontra e importa para si!</p>
 
-  <img
-    class="hero-image"
-    src="https://hamadeabacar-bot.github.io/MBI-Loja-Online/imagens/capa-mbi.png.png"
-    alt="Muligeque Business & Importações - Ligamos Moçambique ao mundo"
-  >
+  <form id="formPedidoPersonalizado">
+    <input type="text" id="nomeCliente"
+      placeholder="Seu nome" required>
 
-  <div class="hero-content">
-    <a href="#catalogo" class="hero-btn">
-      EXPLORAR PRODUTOS
-    </a>
-  </div>
+    <input type="text" id="nomeProduto"
+      placeholder="Qual produto procura?" required>
 
+    <textarea id="descricaoProduto"
+      placeholder="Descreva o produto que pretende"></textarea>
+
+    <input type="url" id="linkProduto"
+      placeholder="Link do produto (opcional)">
+
+    <label for="fotoProduto">Enviar fotografia do produto:</label>
+    <input type="file" id="fotoProduto" accept="image/*">
+
+    <button type="submit">SOLICITAR PRODUTO</button>
+  </form>
 </section>
 
 
