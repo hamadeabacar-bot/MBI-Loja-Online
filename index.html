@@ -501,11 +501,33 @@ const foto=(termo,numero)=>{
       mostrarCategorias(); mostrarProdutos('Todos');
     }
     function mostrarCategorias(){
-      const categoriasBase=['Automóveis','Motas eléctricas','Telemóveis e tecnologia','Relógios','Colares, pulseiras e acessórios','Perfumes e beleza','Roupas masculinas','Roupas femininas','Roupas infantis','Roupas desportivas','Chuteiras','Sapatos e sapatilhas','Lençóis e artigos para casa','Máquinas de pipocas e equipamentos','Máquinas de lavar e lavandaria','Máquinas de sorvete','Máquinas de café','Máquinas de sumos','Máquinas de costura','Pequenos electrodomésticos','Electrodomésticos','Iluminação LED'];
-      const cats=['Todos',...categoriasBase.filter(c=>catalogo.some(p=>p.cat===c)),...new Set(catalogo.map(p=>p.cat).filter(c=>!categoriasBase.includes(c)))];
-      document.getElementById('categories').innerHTML='';
-      cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c===filtroAtual?'active':'';b.onclick=()=>{filtroAtual=c;limiteProdutos=TAMANHO_PAGINA;mostrarCategorias();mostrarProdutos(c)};document.getElementById('categories').appendChild(b)});
-    }
+  const categoriasBase = [
+    'Electrodomésticos e electrónicos',
+    'Máquinas e equipamentos industriais',
+    'Produtos personalizados',
+    'Mercadorias gerais sob encomenda'
+  ];
+
+  const cats = ['Todos', ...categoriasBase];
+
+  document.getElementById('categories').innerHTML = '';
+
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c;
+    b.className = c === filtroAtual ? 'active' : '';
+
+    b.onclick = () => {
+      filtroAtual = c;
+      limiteProdutos = TAMANHO_PAGINA;
+      mostrarCategorias();
+      mostrarProdutos(c);
+    };
+
+    document.getElementById('categories').appendChild(b);
+  });
+}
     function mostrarProdutos(filtro='Todos'){
       filtroAtual=filtro; const termo=document.getElementById('search').value.toLowerCase().trim();
       const lista=catalogo.filter(p=>(filtro==='Todos'||p.cat===filtro)&&(`${p.nome} ${p.cat} ${p.nota}`).toLowerCase().includes(termo));
