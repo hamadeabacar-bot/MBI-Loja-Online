@@ -364,7 +364,7 @@
     const SUPABASE_URL = 'https://qreypgfxvwdyxfqjzrkb.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_jRA_CwPw0-YP-3B0OyF6IQ_BMWwvdBj';
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-    const ADMIN_WHATSAPP = '258866172907';
+    const ADMIN_WHATSAPP = '258864337484';
     const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/COLE_AQUI_O_CODIGO_DO_GRUPO';
     const CHAVE = 'muligeque_pedido_v2';
     const TAMANHO_PAGINA = 12;
@@ -380,7 +380,55 @@
     function guardarPedido(){ localStorage.setItem(CHAVE, JSON.stringify(pedido)); atualizarPedido(); }
     function totalUnidades(){ return pedido.reduce((s,p)=>s+p.qtd,0); }
     function itemDe(nome){ return pedido.find(p=>p.nome===nome); }
-    function normalizarProduto(p){ return {id:p.id,nome:p.name,cat:p.category,imgs:Array.isArray(p.images)?p.images:[],nota:p.description||''}; }
+    function categoriaPrincipal(categoria) {
+  const c = (categoria || '').toLowerCase();
+
+  if (
+    c.includes('máquina de pipocas') ||
+    c.includes('máquina de sorvete') ||
+    c.includes('máquina de café') ||
+    c.includes('máquina de sumos') ||
+    c.includes('máquina de costura') ||
+    c.includes('equipamento industrial') ||
+    c.includes('waffles') ||
+    c.includes('moageira') ||
+    c.includes('moinho') ||
+    c.includes('impressora') ||
+    c.includes('ferramenta') ||
+    c.includes('triturador') ||
+    c.includes('máquina agrícola')
+  ) {
+    return 'Máquinas e equipamentos industriais';
+  }
+
+  if (
+    c.includes('electrodoméstico') ||
+    c.includes('lavar') ||
+    c.includes('lavandaria') ||
+    c.includes('telemóvel') ||
+    c.includes('tecnologia') ||
+    c.includes('led') ||
+    c.includes('iluminação')
+  ) {
+    return 'Electrodomésticos e electrónicos';
+  }
+
+  if (c.includes('personalizado')) {
+    return 'Produtos personalizados';
+  }
+
+  return 'Mercadorias gerais sob encomenda';
+}
+
+function normalizarProduto(p) {
+  return {
+    id: p.id,
+    nome: p.name,
+    cat: categoriaPrincipal(p.category),
+    imgs: Array.isArray(p.images) ? p.images : [],
+    nota: p.description || ''
+  };
+}
     // Catálogo demonstrativo: imagens ilustrativas de produtos que podem ser importados.
     // Quando houver produtos reais no Supabase, eles serão acrescentados a esta demonstração.
    const ficheirosFotos = {
