@@ -621,6 +621,36 @@ function sendMbiMessage() {
     '_blank'
   );
 }
+document.getElementById('formPedidoPersonalizado').addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const nome = document.getElementById('nomeCliente').value.trim();
+  const produto = document.getElementById('nomeProduto').value.trim();
+  const descricao = document.getElementById('descricaoProduto').value.trim();
+  const link = document.getElementById('linkProduto').value.trim();
+  const foto = document.getElementById('fotoProduto').files.length;
+
+  const telefone = confirm(
+    'OK para Atendimento 1 ou Cancelar para Atendimento 2.'
+  ) ? '258864337484' : '258852239113';
+
+  const mensagem =
+    'Olá, MBI! Quero solicitar uma importação.\n\n' +
+    'Nome: ' + nome + '\n' +
+    'Produto: ' + produto + '\n' +
+    'Descrição: ' + descricao + '\n' +
+    'Link: ' + (link || 'Não indicado') + '\n' +
+    'Fotografia selecionada: ' + (foto ? 'Sim' : 'Não');
+
+  window.open(
+    'https://wa.me/' + telefone + '?text=' + encodeURIComponent(mensagem),
+    '_blank'
+  );
+
+  if (foto) {
+    alert('Na conversa do WhatsApp, anexe também a fotografia selecionada.');
+  }
+});
 </script>
 <!-- FIM CHAT DA MBI -->
   
